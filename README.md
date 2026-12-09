@@ -14,9 +14,10 @@ Prototype JavaFX pour Linux x86-64. Prérequis : JDK 21, interface graphique pou
 Compte de démonstration **demo**, mot de passe **Demo-PolyBorrow-21**. Le fichier `data/users.db` contient son empreinte salée, et ces identifiants sont destinés à la démonstration locale.
 
 - `uml/` contient les deux diagrammes PlantUML, avec leurs exports SVG, PNG et PDF.
+- [AGENTS.md](AGENTS.md) présente la répartition des responsabilités, à confirmer par le groupe.
 - `docs/` contient les rapports, les résultats JUnit et la Javadoc HTML.
 - `src/` contient les sources Java et les vérifications.
 
 La distribution livrée dans `dist/` est prête à être lancée avec `./dist/lancer.sh` (Linux x86-64, JDK 21 et environnement graphique). Ses bibliothèques sont incluses. Le squelette généré est dans `generated/java/`. Le code implémenté est dans `src/main/java/`. Le cahier des charges suit l’ordre du tableau du professeur dans `docs/cahier-des-charges.md`.
 
-L’historique Git livré dans `PolyBorrow_Login.bundle` se récupère avec `git clone PolyBorrow_Login.bundle PolyBorrow_Login_Git`.
+L’historique Git du prototype est livré dans `PolyBorrow_Login.bundle`. Pour le récupérer, utilise `git clone PolyBorrow_Login.bundle PolyBorrow_Login_Git`.

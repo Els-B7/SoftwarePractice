@@ -1,5 +1,7 @@
 # Conception du login
 
+Elies Benali est désigné pour la conception et la vérification de la cohérence entre les diagrammes et le code Java. La répartition attend la confirmation du groupe.
+
 L’utilisateur saisit son identifiant et son mot de passe. Le formulaire appelle la façade et affiche un succès, un refus générique ou un message si le stockage des comptes est inaccessible.
 
 | Couche | Rôle |
