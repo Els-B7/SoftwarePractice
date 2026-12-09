@@ -1,0 +1,39 @@
+@startuml
+skinparam shadowing false
+hide footbox
+actor Utilisateur
+participant LoginFrame as Fenetre
+participant LoginController as Controleur
+participant LoginFacade as Facade
+participant AuthenticationService as Service
+participant "users : SQLiteUserDAO" as DAO
+
+note over Fenetre, DAO
+Au démarrage, LoginFrame obtient UserDAO via AbstractFactory.getFactory().createUserDAO().
+end note
+
+Utilisateur -> Fenetre : saisit les identifiants et clique sur Login
+Fenetre -> Controleur : login(identifier, password, result)
+Controleur -> Controleur : lire identifier.getText() et password.getText()
+Controleur -> Facade : login(identifiant, motDePasse)
+Facade -> Service : login(identifiant, motDePasse)
+alt Identifiant ou mot de passe vide
+    Service --> Facade : false
+else Saisie renseignée
+    Service -> DAO : load(identifiant nettoyé)
+    alt Lecture de la base impossible
+        DAO --> Service : IOException
+        Service --> Facade : IOException
+    else Lecture réussie
+        DAO --> Service : Optional<User>
+        opt Compte présent
+            Service -> Service : matches(motDePasse, empreinte)
+        end
+        Service --> Facade : boolean ou IOException si empreinte invalide
+    end
+end
+Facade --> Controleur : résultat ou IOException
+Controleur -> Controleur : mettre à jour result et vider password
+Controleur --> Fenetre : résultat affiché
+Fenetre --> Utilisateur : succès, refus ou comptes indisponibles
+@enduml

@@ -1,0 +1,1 @@
+JavaFX : succès et refus affichés après activation de Login.

@@ -1,0 +1,70 @@
+@startuml
+!pragma layout smetana
+left to right direction
+skinparam shadowing false
+hide empty members
+
+package "UI Layer" {
+  class LoginFrame {
+    +start(stage: Stage): void
+    +{static} main(args: String[]): void
+  }
+  class LoginController {
+    +LoginController(facade: LoginFacade)
+    +login(identifier: TextField, password: PasswordField, result: Label): void
+  }
+}
+package "Business Logic Layer" {
+  class LoginFacade {
+    +LoginFacade(authentication: AuthenticationService)
+    +login(identifier: String, password: String): boolean
+  }
+  class AuthenticationService {
+    +AuthenticationService(users: UserDAO)
+    +login(identifier: String, password: String): boolean
+    -matches(password: String, stored: String): boolean
+  }
+  class User <<record>> {
+    +identifier(): String
+    +passwordHash(): String
+  }
+}
+package "Persistence Layer" {
+  abstract class UserDAO {
+    +{abstract} load(identifier: String): Optional<User>
+    +{abstract} save(user: User): void
+  }
+  class SQLiteUserDAO {
+    - file: Path
+    -connect(): Connection
+    -initialize(): void
+    +SQLiteUserDAO(file: Path)
+    +load(identifier: String): Optional<User>
+    +save(user: User): void
+  }
+  abstract class AbstractFactory {
+    -{static} INSTANCE: AbstractFactory
+    +{static} getFactory(): AbstractFactory
+    +{abstract} createUserDAO(): UserDAO
+  }
+  class SQLiteFactory {
+    ~SQLiteFactory(path: Path)
+    +createUserDAO(): UserDAO
+  }
+}
+LoginFrame ..> LoginController : crée
+LoginFrame ..> LoginFacade : crée
+LoginFrame ..> AuthenticationService : crée
+LoginFrame ..> AbstractFactory
+LoginController --> "facade\n1" LoginFacade
+LoginFacade --> "authentication\n1" AuthenticationService
+AuthenticationService --> "users\n1" UserDAO
+AuthenticationService ..> User : lit l’empreinte
+UserDAO ..> User : charge et sauvegarde
+SQLiteUserDAO --|> UserDAO
+SQLiteFactory --|> AbstractFactory
+AbstractFactory ..> SQLiteFactory : instancie une seule fois
+AbstractFactory ..> UserDAO : fournit
+SQLiteFactory --> "users\n1" UserDAO
+SQLiteFactory ..> SQLiteUserDAO : crée
+@enduml
