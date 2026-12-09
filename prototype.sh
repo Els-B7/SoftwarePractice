@@ -56,6 +56,7 @@ case "${1:-run}" in
         cp scripts/lancer.sh dist/lancer.sh
         ;;
     javadoc)
+        rm -rf docs/javadoc
         javadoc -quiet -Xdoclint:all,-missing -encoding UTF-8 --module-path "$fx" \
             --add-modules javafx.controls -d docs/javadoc @build/sources.txt
         ;;

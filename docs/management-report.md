@@ -15,3 +15,9 @@ Les attributions décrivent le travail à organiser. Les états ci-dessous décr
 SQLite conserve les comptes dans un fichier de base de données. Le test relit un compte sauvegardé par le DAO dans une nouvelle instance. Les journaux d’exécution sont joints.
 
 [Répartition détaillée des tâches](../AGENTS.md)
+
+## Vérification de la livraison du 9 décembre 2026
+
+Sur la branche de livraison, les neuf squelettes Java ont été générés et compilés. Les trois tests JUnit ont réussi. L’essai JavaFX en mode sans écran a confirmé les messages de succès et de refus, y compris avec le JAR de la distribution. La distribution a été assemblée et la JavaDoc générée. Un contrôle a confirmé la suppression d’une ancienne page lors de sa régénération. La fenêtre n’a pas été vérifiée sur un écran graphique pendant cette vérification.
+
+À cette date, les branches des membres pointaient sur le même commit que main et aucune pull request n’était ouverte. Les contributions individuelles et la validation de la répartition restent à confirmer par le groupe.
